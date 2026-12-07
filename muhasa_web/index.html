@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhasa Development Sdn. Bhd. | Perunding, Reka Bentuk & Bina</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #070708;
+            --bg-secondary: #101012;
+            --bg-card: #151518;
+            --gold-primary: #F3D35B;
+            --gold-light: #F9E48D;
+            --gold-dark: #C8A632;
+            --gold-glow: rgba(243, 211, 91, 0.14);
+            --text-main: #FFFFFF;
+            --text-muted: #A6A6AE;
+            --border-subtle: rgba(243, 211, 91, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(7, 7, 8, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            z-index: 1000;
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .nav-brand img {
+            height: 46px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: lighten;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-primary);
+        }
+
+        .btn-nav {
+            padding: 10px 22px;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: var(--gold-primary);
+            color: var(--bg-primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: rgba(243, 211, 91, 0.1);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-primary);
+            font-size: 1.4rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 135px 6% 80px;
+            background: radial-gradient(circle at 50% 35%, rgba(243, 211, 91, 0.1) 0%, rgba(7, 7, 8, 1) 65%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-logo {
+            width: 330px;
+            max-width: 80%;
+            height: auto;
+            margin-bottom: 28px;
+            mix-blend-mode: lighten;
+        }
+
+        .badge-tagline {
+            display: inline-block;
+            padding: 7px 18px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(243, 211, 91, 0.06);
+            color: var(--gold-primary);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.4vw, 3.2rem);
+            font-weight: 800;
+            max-width: 860px;
+            line-height: 1.22;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 680px;
+            font-size: 1.04rem;
+            margin-bottom: 34px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-gold-solid {
+            background: var(--gold-primary);
+            color: #070708;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.94rem;
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-gold-solid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(243, 211, 91, 0.35);
+        }
+
+        .btn-dark-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 14px 26px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+            transition: border-color 0.3s, color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-dark-secondary:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 88px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 54px;
+        }
+
+        .section-label {
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* PROFIL & PENGENALAN SYARIKAT */
+        .profile-wrapper {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 44px;
+            align-items: start;
+        }
+
+        .profile-story h3 {
+            font-size: 1.45rem;
+            margin-bottom: 16px;
+            color: var(--gold-primary);
+        }
+
+        .profile-story p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 0.96rem;
+        }
+
+        .company-info-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .company-info-box h4 {
+            color: var(--gold-primary);
+            font-size: 1.02rem;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-row {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* 4 KELEBIHAN UTAMA (1-STOP CENTER) */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-top: 44px;
+        }
+
+        .pillar-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 24px 22px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .pillar-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+        }
+
+        .pillar-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(243, 211, 91, 0.1);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .pillar-card h4 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .pillar-card p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* VISI, MISI & OBJEKTIF */
+        .vmo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .vmo-card {
+            background: var(--bg-card);
+            border-left: 3px solid var(--gold-primary);
+            padding: 28px;
+            border-radius: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .vmo-card h4 {
+            color: var(--gold-primary);
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+        }
+
+        .vmo-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* SERVIS YANG DITAWARKAN */
+        .services-section {
+            background: var(--bg-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 26px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 32px 28px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .service-num {
+            display: inline-block;
+            color: var(--gold-primary);
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+
+        .service-list li::before {
+            content: "✦";
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+        }
+
+        /* SEKSYEN PAUTAN KE PAGE 2 (KATALOG, SERAH KUNCI & REVIEW) */
+        .cta-katalog-section {
+            padding: 75px 8%;
+            background: radial-gradient(circle at 50% 50%, rgba(243, 211, 91, 0.08) 0%, var(--bg-primary) 75%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cta-katalog-box {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 46px 32px;
+            text-align: center;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+        }
+
+        .cta-katalog-box h2 {
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-main);
+        }
+
+        .cta-katalog-box p {
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 28px;
+            font-size: 0.96rem;
+        }
+
+        /* PEJABAT, HUBUNGI KAMI & MEDIA SOSIAL */
+        .contact-section {
+            background: var(--bg-primary);
+        }
+
+        .office-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 36px;
+        }
+
+        .office-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 12px;
+            background: #0b0b0d;
+            align-items: center;
+        }
+
+        .office-photos img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .office-details {
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .office-details h3 {
+            font-size: 1.35rem;
+            color: var(--gold-primary);
+            margin-bottom: 10px;
+        }
+
+        .office-details p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+        }
+
+        .office-meta {
+            list-style: none;
+            margin-bottom: 22px;
+        }
+
+        .office-meta li {
+            font-size: 0.88rem;
+            color: var(--text-main);
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .office-meta li svg {
+            color: var(--gold-primary);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .nav-map-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-map {
+            flex: 1;
+            min-width: 140px;
+            text-align: center;
+            padding: 11px 14px;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+
+        .btn-map-primary {
+            background: var(--gold-primary);
+            color: #070708;
+        }
+
+        .btn-map-primary:hover {
+            background: var(--gold-light);
+        }
+
+        .btn-map-outline {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-primary);
+        }
+
+        .btn-map-outline:hover {
+            background: rgba(243, 211, 91, 0.12);
+        }
+
+        /* GRID SALURAN HUBUNGI & QR CODE */
+        .channels-wrapper {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .channel-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 22px 20px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .channel-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 26px var(--gold-glow);
+        }
+
+        .channel-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: rgba(243, 211, 91, 0.1);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .channel-text span {
+            display: block;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gold-primary);
+            font-weight: 700;
+        }
+
+        .channel-text strong {
+            display: block;
+            font-size: 0.98rem;
+            color: var(--text-main);
+            margin: 2px 0;
+        }
+
+        .channel-text small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .qr-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .qr-card img {
+            width: 190px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 8px;
+            margin-bottom: 12px;
+        }
+
+        .qr-card h4 {
+            color: var(--gold-primary);
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .qr-card p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* FLOATING WHATSAPP */
+        .floating-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #25D366;
+            color: #ffffff;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            z-index: 1500;
+            text-decoration: none;
+            transition: transform 0.25s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.08);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 36px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background: var(--bg-secondary);
+        }
+
+        footer strong {
+            color: var(--gold-primary);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 920px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 74px;
+                left: 0;
+                width: 100%;
+                background: rgba(7, 7, 8, 0.98);
+                border-bottom: 1px solid var(--border-subtle);
+                flex-direction: column;
+                padding: 20px 6%;
+                gap: 16px;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .profile-wrapper,
+            .office-showcase,
+            .channels-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .channels-grid {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 65px 6%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a href="#utama" class="nav-brand">
+            <img src="logo.png" alt="Logo Muhasa Development Sdn Bhd">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#utama" class="active">Utama</a></li>
+            <li><a href="#profil-syarikat">Profil Syarikat</a></li>
+            <li><a href="#servis-kami">Servis Kami</a></li>
+            <li><a href="katalog.html">Katalog, Pakej & Galeri</a></li>
+            <li><a href="projek.html">Projek & Aliran Kerja</a></li>
+            <li><a href="#hubungi-kami">Hubungi Kami</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+            <a href="https://wa.me/60169316813?text=Salam%20Muhasa%20Development%2C%20saya%20ingin%20bertanya%20mengenai%20servis%20bina%20rumah." target="_blank" class="btn-nav">WhatsApp Kami</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="utama">
+        <img src="logo.png" alt="Muhasa Development Sdn Bhd" class="hero-logo">
+        <div class="badge-tagline">Perunding, Reka Bentuk & Bina</div>
+        <h1>Merealisasikan Impian Pembangunan Tanah & Pembinaan Kediaman Anda</h1>
+        <p>Syarikat Perunding, Pembinaan & Reka Bentuk Bumiputera yang berdaftar dengan CIDB (G3) dan SSM. Diuruskan secara telus dan tersusun di bawah satu organisasi tunggal.</p>
+        <div class="hero-actions">
+            <a href="katalog.html" class="btn-gold-solid">Lihat Katalog, Serah Kunci & Ulasan →</a>
+            <a href="#hubungi-kami" class="btn-dark-secondary">Kunjungi Pejabat Kami</a>
+        </div>
+    </header>
+
+    <!-- PROFIL & PENGENALAN SYARIKAT -->
+    <section id="profil-syarikat">
+        <div class="section-header">
+            <span class="section-label">Profil Syarikat</span>
+            <h2>Pengenalan Muhasa Development</h2>
+            <p>Ditubuhkan sejak tahun 2022 oleh barisan tenaga profesional dan berpengalaman dalam industri pembinaan.</p>
+        </div>
+
+        <div class="profile-wrapper">
+            <div class="profile-story">
+                <h3>Kepakaran Pengelolaan Projek Dari A Hingga Z</h3>
+                <p><strong>MUHASA DEVELOPMENT SDN. BHD.</strong> merupakan sebuah syarikat <strong>Perunding, Pembinaan & Reka Bentuk</strong> yang telah ditubuhkan pada tahun 2022. Syarikat ini dimulakan oleh sekumpulan tenaga kerja profesional dan berpengalaman luas dalam pelbagai kepakaran industri.</p>
+                <p>Fokus utama kami merangkumi <strong>pengelolaan projek dalam pembinaan, pengurusan kelulusan pelan pihak berkuasa, serta mereka bentuk bangunan</strong> mengikut spesifikasi tanah dan keperluan pelanggan.</p>
+                <p>Kami merupakan kontraktor Bumiputera yang berdaftar secara rasmi sebagai <strong>Kontraktor Gred G3</strong> di bawah <strong>Lembaga Industri Pembinaan Malaysia (CIDB)</strong> serta berdaftar dengan <strong>Suruhanjaya Syarikat Malaysia (SSM)</strong> — memberi jaminan kualiti, pematuhan piawaian, dan ketelusan dalam setiap projek yang dijalankan.</p>
+            </div>
+
+            <div class="company-info-box">
+                <h4>Maklumat Rasmi Syarikat</h4>
+                <div class="info-row">
+                    <span class="info-label">Nama Syarikat</span>
+                    <span class="info-value">MUHASA DEVELOPMENT SDN. BHD.</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">No. Pendaftaran Syarikat</span>
+                    <span class="info-value">202301022239 (1516162-T)</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Ketua Pegawai Eksekutif (CEO)</span>
+                    <span class="info-value">Eng. Muhammad Hafizul Bin Salamun<br><small style="color: var(--text-muted); font-weight: 400;">B.Sc (Hons) Mechanical Engineering, UiTM</small></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Status & Pendaftaran</span>
+                    <span class="info-value">Bumiputera • Kontraktor CIDB Gred G3</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Alamat Pejabat</span>
+                    <span class="info-value">No. 31-1, Jalan Eco Grandeur 1/8, Eco Grandeur, 42300 Bandar Puncak Alam, Selangor</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 KELEBIHAN UTAMA -->
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+                <h4>Pusat Sehenti</h4>
+                <p>Semua pengurusan di bawah satu bumbung bermula daripada urusan tanah, kelulusan dokumen, pinjaman Bank/LPPSA, pelan 2D & 3D sehingga penyerahan kunci berstatus CCC/CF.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h4>Ketelusan Harga</h4>
+                <p>Setiap harga ditetapkan berpandukan harga semasa dan bertulis dalam perjanjian dengan jaminan tiada kos tersembunyi atau pengurangan bahan binaan sehingga siap.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                </div>
+                <h4>Kebebasan Reka Bentuk 3D</h4>
+                <p>Proses mereka bentuk rumah bebas mengikut kehendak dan bajet anda. Gambar dan animasi 3D oleh pasukan dalaman kami boleh diubah suai terus semasa perbincangan.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                </div>
+                <h4>Kumpulan WhatsApp Khas</h4>
+                <p>Setiap pelanggan mempunyai pegawai bertugas khusus untuk kemas kini kerja tapak harian serta perbincangan pemilihan kemasan seperti warna cat dan jubin.</p>
+            </div>
+        </div>
+
+        <!-- VISI, MISI & OBJEKTIF -->
+        <div class="vmo-grid">
+            <div class="vmo-card">
+                <h4>Visi Syarikat</h4>
+                <p>Memberikan kualiti perkhidmatan yang efisien, telus, dan tersusun serta sentiasa menggunakan mekanisme teknologi terkini dalam setiap perkhidmatan yang ditawarkan.</p>
+            </div>
+            <div class="vmo-card">
+                <h4>Misi Syarikat</h4>
+                <p>Mewujudkan sekumpulan tenaga pekerja yang mahir, berdaya maju, dan berdisiplin serta bebas merealisasikan pemikiran kreatif dan kritis seiring kemajuan teknologi demi perkhidmatan terbaik kepada pelanggan.</p>
+            </div>
+            <div class="vmo-card">
+                <h4>Objektif Syarikat</h4>
+                <p>Merealisasikan impian setiap pelanggan dalam pembangunan tanah dan pembinaan rumah atau bangunan dengan memberikan kualiti perkhidmatan terkini di bawah satu organisasi tunggal.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIS YANG DITAWARKAN -->
+    <section class="services-section" id="servis-kami">
+        <div class="section-header">
+            <span class="section-label">Skop Perkhidmatan</span>
+            <h2>Servis Yang Ditawarkan</h2>
+            <p>Pengurusan lengkap merangkumi urusan kelulusan pelan, pembiayaan pinjaman, reka bentuk 3D, hingga pembinaan siap.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-num">01 / DOKUMENTASI</span>
+                <h3>Urusan Kelulusan Pelan</h3>
+                <ul class="service-list">
+                    <li>Kelulusan Kebenaran Merancang</li>
+                    <li>Kelulusan Kejuruteraan</li>
+                    <li>Kelulusan Pelan Bangunan</li>
+                    <li>Kelulusan Pindaan Pelan Bangunan</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-num">02 / PEMBIAYAAN</span>
+                <h3>Pengurusan Pinjaman</h3>
+                <ul class="service-list">
+                    <li>Pengurusan Pinjaman LPPSA</li>
+                    <li>Pengurusan Pinjaman Koperasi</li>
+                    <li>Penasihat Pinjaman Bank</li>
+                    <li>Pengurusan Pengeluaran KWSP</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <span class="service-num">03 / REKA BENTUK & BINA</span>
+                <h3>Reka Bentuk & Pembinaan</h3>
+                <ul class="service-list">
+                    <li>Mereka Bentuk Pelan Bangunan & Animasi 3D</li>
+                    <li>Pembinaan Rumah & Bangunan Atas Tanah Sendiri</li>
+                    <li>Pengurusan Tapak & Kawalan Kualiti Binaan</li>
+                    <li>Pemeriksaan Akhir & Penyerahan Kunci</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSYEN BUTANG KE PAGE 2 (KATALOG, SERAH KUNCI & ULASAN) -->
+    <section class="cta-katalog-section">
+        <div class="cta-katalog-box">
+            <span class="section-label">Katalog & Rekod Pelanggan</span>
+            <h2>30 Reka Bentuk Konsep Rumah, Penyerahan Kunci & Ulasan</h2>
+            <p>Terokai koleksi penuh 30 reka bentuk kediaman lengkap dengan pelan lantai dalaman, galeri penyerahan kunci pelanggan, serta maklum balas sebenar.</p>
+            <a href="katalog.html" class="btn-gold-solid">Buka Katalog, Serah Kunci & Ulasan →</a>
+        </div>
+    </section>
+
+    <!-- PEJABAT & HUBUNGI KAMI -->
+    <section class="contact-section" id="hubungi-kami">
+        <div class="section-header">
+            <span class="section-label">Hubungi Kami</span>
+            <h2>Jemput Kunjungi Pejabat Kami</h2>
+            <p>Elakkan penipuan kontraktor. Anda dijemput hadir berbincang secara bersemuka di pejabat kami di Puncak Alam atau hubungi saluran rasmi di bawah.</p>
+        </div>
+
+        <!-- PAPARAN GAMBAR PEJABAT & LOKASI -->
+        <div class="office-showcase">
+            <div class="office-photos">
+                <img src="office-sofa.jpg" alt="Ruang Menunggu Mesra Keluarga Pejabat Muhasa Development">
+                <img src="office-team.jpg" alt="Pasukan Perunding Muhasa Development di Pejabat">
+            </div>
+            <div class="office-details">
+                <div>
+                    <h3>Pejabat Urusan Muhasa Development</h3>
+                    <p>Dilengkapi ruang perbincangan selesa bersama paparan model 3D, katalog pelan, serta ruang menunggu mesra keluarga.</p>
+                    <ul class="office-meta">
+                        <li>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>No. 31-1, Jalan Eco Grandeur 1/8, Eco Grandeur, 42300 Bandar Puncak Alam, Selangor</span>
+                        </li>
+                        <li>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            <span>Isnin – Sabtu: 9.00 Pagi – 5.00 Petang</span>
+                        </li>
+                        <li>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <span>016-931 6813 (En. Hafizul) / 010-863 9600</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="nav-map-btns">
+                    <a href="https://waze.com/ul?q=No.%2031-1,%20Jalan%20Eco%20Grandeur%201/8,%20Eco%20Grandeur,%2042300%20Bandar%20Puncak%20Alam,%20Selangor&navigate=yes" target="_blank" class="btn-map btn-map-primary">Pandu Arah Waze →</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=No.+31-1,+Jalan+Eco+Grandeur+1/8,+Eco+Grandeur,+42300+Bandar+Puncak+Alam,+Selangor" target="_blank" class="btn-map btn-map-outline">Google Maps →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SALURAN MEDIA SOSIAL, WHATSAPP, EMEL & KOD QR -->
+        <div class="channels-wrapper">
+            <div class="channels-grid">
+                <!-- WHATSAPP -->
+                <a href="https://wa.me/60169316813?text=Salam%20Muhasa%20Development%2C%20saya%20ingin%20bertanya%20mengenai%20projek%20bina%20rumah." target="_blank" class="channel-card">
+                    <div class="channel-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    </div>
+                    <div class="channel-text">
+                        <span>WhatsApp Rasmi</span>
+                        <strong>016-931 6813 (En. Hafizul)</strong>
+                        <small>Klik untuk terus berbincang →</small>
+                    </div>
+                </a>
+
+                <!-- FACEBOOK -->
+                <a href="https://www.facebook.com/search/top?q=Muhasa%20Development%20HQ" target="_blank" class="channel-card">
+                    <div class="channel-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </div>
+                    <div class="channel-text">
+                        <span>Facebook</span>
+                        <strong>Muhasa Development HQ</strong>
+                        <small>Lihat kemas kini projek di Facebook →</small>
+                    </div>
+                </a>
+
+                <!-- INSTAGRAM -->
+                <a href="https://www.instagram.com/muhasadevelopment/" target="_blank" class="channel-card">
+                    <div class="channel-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </div>
+                    <div class="channel-text">
+                        <span>Instagram</span>
+                        <strong>@muhasadevelopment</strong>
+                        <small>Galeri reka bentuk & binaan →</small>
+                    </div>
+                </a>
+
+                <!-- TIKTOK -->
+                <a href="https://www.tiktok.com/@muhasa_development" target="_blank" class="channel-card">
+                    <div class="channel-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                    </div>
+                    <div class="channel-text">
+                        <span>TikTok</span>
+                        <strong>@muhasa_development</strong>
+                        <small>Tonton video lawatan tapak & serah kunci →</small>
+                    </div>
+                </a>
+
+                <!-- WHATSAPP PEJABAT -->
+                <a href="https://wa.me/60108639600?text=Salam%20Muhasa%20Development%2C%20saya%20ingin%20bertanya%20mengenai%20servis%20bina%20rumah." target="_blank" class="channel-card">
+                    <div class="channel-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </div>
+                    <div class="channel-text">
+                        <span>Talian Pejabat</span>
+                        <strong>010-863 9600</strong>
+                        <small>Pertanyaan & temujanji pejabat →</small>
+                    </div>
+                </a>
+
+                <!-- GMAIL -->
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=muhasadevelopment@gmail.com&su=Pertanyaan%20Projek%20Bina%20Rumah%20-%20Muhasa%20Development" target="_blank" class="channel-card">
+                    <div class="channel-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                    </div>
+                    <div class="channel-text">
+                        <span>Emel Rasmi</span>
+                        <strong>muhasadevelopment@gmail.com</strong>
+                        <small>Hantar dokumen & pertanyaan →</small>
+                    </div>
+                </a>
+            </div>
+
+            <!-- KAD KOD QR -->
+            <div class="qr-card">
+                <img src="qr-muhasa.png" alt="Kod QR WhatsApp & Media Sosial Muhasa Development">
+                <h4>Imbas Kod QR</h4>
+                <p>Imbas menggunakan kamera telefon untuk terus berhubung melalui WhatsApp & media sosial rasmi kami.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/60169316813?text=Salam%20Muhasa%20Development%2C%20saya%20ingin%20bertanya%20mengenai%20servis%20bina%20rumah." target="_blank" class="floating-wa" aria-label="WhatsApp Muhasa Development" title="Hubungi di WhatsApp">
+        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <strong>Muhasa Development Sdn. Bhd.</strong> 202301022239 (1516162-T). Hak Cipta Terpelihara.</p>
+    </footer>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+        const sections = [
+            document.getElementById('utama'),
+            document.getElementById('profil-syarikat'),
+            document.getElementById('servis-kami'),
+            document.getElementById('hubungi-kami')
+        ];
+
+        function updateActiveNav() {
+            let currentId = 'utama';
+            const scrollPos = window.scrollY + 180;
+
+            sections.forEach(sec => {
+                if (sec && scrollPos >= sec.offsetTop) {
+                    currentId = sec.id;
+                }
+            });
+
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 20) {
+                currentId = 'hubungi-kami';
+            }
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelector('.nav-links').classList.remove('show');
+            });
+        });
+
+        function toggleMobileMenu() {
+            document.querySelector('.nav-links').classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>

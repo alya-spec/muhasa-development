@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Projek & Aliran Kerja | Muhasa Development Sdn. Bhd.</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #070708;
+            --bg-secondary: #101012;
+            --bg-card: #151518;
+            --gold-primary: #F3D35B;
+            --gold-light: #F9E48D;
+            --gold-dark: #C8A632;
+            --gold-glow: rgba(243, 211, 91, 0.14);
+            --text-main: #FFFFFF;
+            --text-muted: #A6A6AE;
+            --border-subtle: rgba(243, 211, 91, 0.22);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(7, 7, 8, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            z-index: 1000;
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .nav-brand img {
+            height: 46px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: lighten;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-primary);
+        }
+
+        .btn-nav {
+            padding: 10px 22px;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-nav:hover {
+            background: var(--gold-primary);
+            color: var(--bg-primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: rgba(243, 211, 91, 0.1);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-primary);
+            font-size: 1.4rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* PAGE HEADER */
+        .page-hero {
+            padding: 140px 8% 70px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 30%, rgba(243, 211, 91, 0.1) 0%, rgba(7, 7, 8, 1) 70%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .badge-tagline {
+            display: inline-block;
+            padding: 7px 18px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(243, 211, 91, 0.06);
+            color: var(--gold-primary);
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .page-hero p {
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 28px;
+            font-size: 1rem;
+        }
+
+        .quick-jump {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold-solid {
+            background: var(--gold-primary);
+            color: #070708;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-gold-solid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(243, 211, 91, 0.35);
+        }
+
+        .btn-dark-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: border-color 0.3s, color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-dark-secondary:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 85px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 48px;
+        }
+
+        .section-label {
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.75rem, 3vw, 2.3rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        /* PROJEK UTAMA SHOWCASE (1 PROJEK LENGKAP - 5 GAMBAR) */
+        .showcase-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 2px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+        }
+
+        .featured-project-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 28px;
+            align-items: stretch;
+            margin-bottom: 24px;
+        }
+
+        .featured-main-img {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(243, 211, 91, 0.3);
+            cursor: pointer;
+            background: #0b0b0d;
+            min-height: 360px;
+        }
+
+        .featured-main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .featured-main-img:hover img {
+            transform: scale(1.03);
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(7, 7, 8, 0.88);
+            color: var(--gold-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(6px);
+        }
+
+        .featured-info {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 26px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .status-pill {
+            display: inline-block;
+            width: fit-content;
+            padding: 5px 12px;
+            border-radius: 50px;
+            background: rgba(243, 211, 91, 0.12);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .featured-info h3 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+
+        .featured-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .spec-list {
+            list-style: none;
+            margin-bottom: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding-top: 14px;
+        }
+
+        .spec-list li {
+            font-size: 0.86rem;
+            color: var(--text-main);
+            padding: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .spec-list li span:first-child {
+            color: var(--text-muted);
+        }
+
+        .spec-list li span:last-child {
+            font-weight: 600;
+            color: var(--gold-light);
+            text-align: right;
+        }
+
+        /* 4 GAMBAR PERINCIAN BAWAH */
+        .sub-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .sub-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sub-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 26px var(--gold-glow);
+        }
+
+        .sub-card-img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #0b0b0d;
+            position: relative;
+        }
+
+        .sub-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.4s ease;
+        }
+
+        .sub-card:hover .sub-card-img img {
+            transform: scale(1.06);
+        }
+
+        .sub-card-caption {
+            padding: 12px 14px;
+        }
+
+        .sub-card-caption span {
+            display: block;
+            color: var(--gold-primary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .sub-card-caption h4 {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* ALIRAN KERJA MUHASA (STEP-BY-STEP) */
+        .workflow-section {
+            background: var(--bg-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 26px 22px;
+            position: relative;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-4px);
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: rgba(243, 211, 91, 0.12);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-primary);
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+
+        .step-card h3 {
+            font-size: 1.08rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 0.87rem;
+            line-height: 1.6;
+        }
+
+        /* KEPAKARAN & SKOP PROJEK SEMASA */
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .scope-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid var(--gold-primary);
+            border-radius: 12px;
+            padding: 26px 24px;
+        }
+
+        .scope-badge {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 8px;
+        }
+
+        .scope-card h3 {
+            font-size: 1.18rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .scope-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        /* BAR MEDIA SOSIAL & NAVIGASI BAWAH */
+        .bottom-nav-box {
+            text-align: center;
+            padding: 60px 8%;
+            background: var(--bg-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .social-strip {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .social-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 50px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.83rem;
+            font-weight: 600;
+            transition: all 0.25s;
+        }
+
+        .social-pill:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        /* POPUP LIGHTBOX MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-primary);
+            border-radius: 14px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+            animation: modalFadeIn 0.25s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 16px 24px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .modal-title-group span {
+            color: var(--gold-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .modal-title-group h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            background: var(--gold-primary);
+            color: #070708;
+            border-color: var(--gold-primary);
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            text-align: center;
+            background: #0b0b0d;
+        }
+
+        .modal-body img {
+            max-width: 100%;
+            max-height: 68vh;
+            width: auto;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .modal-info-bar {
+            margin-top: 14px;
+            text-align: left;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 14px 18px;
+        }
+
+        .modal-info-bar p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .modal-footer {
+            padding: 14px 24px;
+            background: var(--bg-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .modal-nav-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-modal-nav {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-main);
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .btn-modal-nav:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        /* FLOATING WHATSAPP */
+        .floating-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #25D366;
+            color: #ffffff;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            z-index: 1500;
+            text-decoration: none;
+            transition: transform 0.25s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.08);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 36px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background: var(--bg-primary);
+        }
+
+        footer strong {
+            color: var(--gold-primary);
+        }
+
+        @media (max-width: 920px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 74px;
+                left: 0;
+                width: 100%;
+                background: rgba(7, 7, 8, 0.98);
+                border-bottom: 1px solid var(--border-subtle);
+                flex-direction: column;
+                padding: 20px 6%;
+                gap: 16px;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .featured-project-grid {
+                grid-template-columns: 1fr;
+            }
+            .sub-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            section {
+                padding: 65px 6%;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .sub-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-footer {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a href="index.html" class="nav-brand">
+            <img src="logo.png" alt="Logo Muhasa Development Sdn Bhd">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Utama</a></li>
+            <li><a href="index.html#profil-syarikat">Profil Syarikat</a></li>
+            <li><a href="index.html#servis-kami">Servis Kami</a></li>
+            <li><a href="katalog.html">Katalog, Pakej & Galeri</a></li>
+            <li><a href="projek.html" class="active">Projek & Aliran Kerja</a></li>
+            <li><a href="index.html#hubungi-kami">Hubungi Kami</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+            <a href="https://wa.me/60169316813?text=Salam%20Muhasa%20Development%2C%20saya%20ingin%20bertanya%20mengenai%20projek%20bina%20atau%20ubah%20suai%20rumah." target="_blank" class="btn-nav">WhatsApp Kami</a>
+        </div>
+    </nav>
+
+    <!-- HEADER HALAMAN -->
+    <header class="page-hero">
+        <div class="badge-tagline">Rekod Projek & Piawaian Kerja Tapak</div>
+        <h1>Projek Pembinaan & Aliran Kerja Kami</h1>
+        <p>Teliti hasil kerja sebenar pembinaan kediaman dari struktur luar hingga kemasan dalaman yang rapi, diuruskan secara telus dari lukisan 3D hingga penyerahan kunci.</p>
+        <div class="quick-jump">
+            <a href="#projek-utama" class="btn-gold-solid">Lihat Paparan Projek</a>
+            <a href="#aliran-kerja" class="btn-dark-secondary">Aliran Kerja 4 Langkah</a>
+            <a href="#skop-kepakaran" class="btn-dark-secondary">Skop & Kepakaran</a>
+            <a href="katalog.html" class="btn-dark-secondary">Lihat 30 Reka Bentuk Rumah</a>
+        </div>
+    </header>
+
+    <!-- SEKSYEN 1: PAPARAN PROJEK UTAMA (5 GAMBAR) -->
+    <section id="projek-utama">
+        <div class="section-header">
+            <span class="section-label">Paparan Projek Terpilih</span>
+            <h2>Pembinaan Kediaman Banglo Atas Tanah Sendiri</h2>
+            <p>Himpunan hasil kerja luaran dan kemasan dalaman yang disiapkan oleh pasukan Muhasa Development.</p>
+        </div>
+
+        <div class="showcase-container">
+            <div class="featured-project-grid">
+                <!-- GAMBAR UTAMA (projek1.jpg) -->
+                <div class="featured-main-img" onclick="openProjectModal(0)">
+                    <img src="projek/projek1.jpg" alt="Pandangan Sisi & Anjung Banglo Muhasa Development">
+                    <span class="zoom-hint">Klik Besarkan Gambar</span>
+                </div>
+
+                <!-- BUTIRAN PROJEK -->
+                <div class="featured-info">
+                    <div>
+                        <span class="status-pill">Projek Siap • Bina Atas Tanah Sendiri</span>
+                        <h3>Banglo 2 Tingkat Konsep Moden Tradisional</h3>
+                        <p>Pembinaan kediaman lengkap merangkumi struktur anjung bertingkat, kemasan bumbung genting gelap, cat luaran tahan cuaca, serta kemasan dalaman berjubin penuh.</p>
+
+                        <ul class="spec-list">
+                            <li>
+                                <span>Jenis Binaan</span>
+                                <span>Banglo 2 Tingkat</span>
+                            </li>
+                            <li>
+                                <span>Kemasan Lantai</span>
+                                <span>Jubin Penuh & Tangga</span>
+                            </li>
+                            <li>
+                                <span>Kemasan Siling</span>
+                                <span>Siling Kapur L-Box Moden</span>
+                            </li>
+                            <li>
+                                <span>Keselamatan</span>
+                                <span>Pintu Keselamatan & Jeriji Penuh</span>
+                            </li>
+                            <li>
+                                <span>Status Kerja</span>
+                                <span>Kemasan Akhir & Sedia Diserah</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="https://wa.me/60169316813?text=Salam%20Muhasa%20Development%2C%20saya%20berminat%20untuk%20bertanya%20mengenai%20projek%20bina%20banglo%20seperti%20dalam%20galeri." target="_blank" class="btn-gold-solid" style="justify-content: center; width: 100%;">Dapatkan Sebut Harga Projek Serupa →</a>
+                </div>
+            </div>
+
+            <!-- 4 GAMBAR PERINCIAN (projek2.jpg - projek5.jpg) -->
+            <div class="sub-gallery-grid">
+                <div class="sub-card" onclick="openProjectModal(1)">
+                    <div class="sub-card-img">
+                        <img src="projek/projek2.jpg" alt="Kemasan Tangga Jubin Penuh">
+                    </div>
+                    <div class="sub-card-caption">
+                        <span>02 / Dalaman</span>
+                        <h4>Tangga Jubin Penuh</h4>
+                    </div>
+                </div>
+
+                <div class="sub-card" onclick="openProjectModal(2)">
+                    <div class="sub-card-img">
+                        <img src="projek/projek3.jpg" alt="Kemasan Bilik Air Moden">
+                    </div>
+                    <div class="sub-card-caption">
+                        <span>03 / Bilik Air</span>
+                        <h4>Bilik Air & Pancuran Hujan</h4>
+                    </div>
+                </div>
+
+                <div class="sub-card" onclick="openProjectModal(3)">
+                    <div class="sub-card-img">
+                        <img src="projek/projek4.jpg" alt="Ruang Tamu & Siling Kapur">
+                    </div>
+                    <div class="sub-card-caption">
+                        <span>04 / Ruang Utama</span>
+                        <h4>Ruang Tamu & Siling L-Box</h4>
+                    </div>
+                </div>
+
+                <div class="sub-card" onclick="openProjectModal(4)">
+                    <div class="sub-card-img">
+                        <img src="projek/projek5.jpg" alt="Pandangan Belakang & Pintu Keselamatan">
+                    </div>
+                    <div class="sub-card-caption">
+                        <span>05 / Luaran</span>
+                        <h4>Bahagian Belakang & Pintu</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSYEN 2: ALIRAN KERJA MUHASA (4 LANGKAH) -->
+    <section class="workflow-section" id="aliran-kerja">
+        <div class="section-header">
+            <span class="section-label">Proses Kerja Tersusun</span>
+            <h2>Bagaimana Projek Anda Diuruskan</h2>
+            <p>Setiap projek mengikuti aliran kerja berperingkat yang jelas supaya pelanggan sentiasa maklum perkembangan semasa di pejabat dan tapak binaan.</p>
+        </div>
+
+        <div class="workflow-grid">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <h3>Khidmat Nasihat & Ukur Tapak</h3>
+                <p>Perbincangan awal mengenai bajet, keperluan ruang keluarga, semakan status tanah, serta lawatan ukur tapak oleh pasukan teknikal kami.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <h3>Pelan Lantai & Lukisan 3D</h3>
+                <p>Pasukan reka bentuk menyediakan pelan susun atur dan gambaran 3D supaya anda dapat melihat rupa sebenar rumah atau kabinet sebelum kerja bermula.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <h3>Kelulusan & Kerja Pembinaan</h3>
+                <p>Pengurusan dokumen kelulusan serta kerja pembinaan di tapak dengan laporan perkembangan berkala terus kepada pelanggan.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">04</div>
+                <h3>Kemasan & Penyerahan Kunci</h3>
+                <p>Pemeriksaan kualiti akhir pada setiap ruang dalaman dan luaran sebelum penyerahan kunci rasmi kepada pemilik kediaman.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEKSYEN 3: SKOP & KEPAKARAN AKTIF -->
+    <section id="skop-kepakaran">
+        <div class="section-header">
+            <span class="section-label">Bidang Kepakaran</span>
+            <h2>Skop Kerja Yang Kami Jalankan</h2>
+            <p>Selain pembinaan banglo baharu, pasukan kami turut mengendalikan kerja-kerja pengubahsuaian dan kemasan kediaman sedia ada.</p>
+        </div>
+
+        <div class="scope-grid">
+            <div class="scope-card">
+                <span class="scope-badge">01 / Bina Baharu</span>
+                <h3>Bina Rumah Atas Tanah Sendiri</h3>
+                <p>Pakej lengkap dari kerja tanah, struktur konkrit bertetulang, ikat bata, bumbung, pendawaian elektrik, sistem paip, hingga kemasan cat dan jubin penuh.</p>
+            </div>
+
+            <div class="scope-card">
+                <span class="scope-badge">02 / Pengubahsuaian</span>
+                <h3>Ubah Suai & Sambungan Ruang</h3>
+                <p>Kerja sambungan dapur, pengubahsuaian ruang tamu, pemasangan siling kapur, naik taraf bilik air, serta pemasangan pintu keselamatan.</p>
+            </div>
+
+            <div class="scope-card">
+                <span class="scope-badge">03 / Reka Bentuk 3D</span>
+                <h3>Pelan Bangunan & 3D Dalaman</h3>
+                <p>Penyediaan pelan kelulusan pihak berkuasa serta lukisan 3D SketchUp untuk gambaran luaran bangunan dan susun atur kabinet dapur tempahan khas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAR MEDIA SOSIAL & NAVIGASI BAWAH -->
+    <div class="bottom-nav-box">
+        <div class="social-strip">
+            <a href="https://wa.me/60169316813" target="_blank" class="social-pill">WhatsApp: 016-931 6813</a>
+            <a href="https://www.facebook.com/search/top?q=Muhasa%20Development%20HQ" target="_blank" class="social-pill">Facebook: Muhasa Development HQ</a>
+            <a href="https://www.instagram.com/muhasadevelopment/" target="_blank" class="social-pill">Instagram: @muhasadevelopment</a>
+            <a href="https://www.tiktok.com/@muhasa_development" target="_blank" class="social-pill">TikTok: @muhasa_development</a>
+        </div>
+        <a href="index.html" class="btn-dark-secondary">← Kembali ke Utama</a>
+        <a href="katalog.html" class="btn-dark-secondary" style="margin-left: 8px;">Lihat Katalog Reka Bentuk</a>
+        <a href="index.html#hubungi-kami" class="btn-gold-solid" style="margin-left: 8px;">Hubungi Pejabat Kami</a>
+    </div>
+
+    <!-- POPUP LIGHTBOX MODAL -->
+    <div class="modal-overlay" id="projectModal" onclick="handleBackdropClick(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span id="modalStep">1 / 5 • PANDANGAN LUARAN</span>
+                    <h3 id="modalTitle">Pandangan Sisi & Anjung Banglo</h3>
+                </div>
+                <button class="modal-close" onclick="closeModal()" aria-label="Tutup">×</button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImg" src="" alt="Paparan Projek Muhasa Development">
+                <div class="modal-info-bar">
+                    <p id="modalDesc"></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-nav-btns">
+                    <button type="button" class="btn-modal-nav" onclick="changeProjectSlide(-1)">← Sebelum</button>
+                    <button type="button" class="btn-modal-nav" onclick="changeProjectSlide(1)">Seterusnya →</button>
+                </div>
+                <a href="https://wa.me/60169316813?text=Salam%20Muhasa%20Development%2C%20saya%20ingin%20bertanya%20mengenai%20projek%20bina%20rumah." target="_blank" class="btn-gold-solid" style="padding: 9px 18px; font-size: 0.84rem;">Tanya Sebut Harga →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/60169316813?text=Salam%20Muhasa%20Development%2C%20saya%20ingin%20bertanya%20mengenai%20projek%20bina%20rumah." target="_blank" class="floating-wa" aria-label="WhatsApp Muhasa Development" title="Hubungi di WhatsApp">
+        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <strong>Muhasa Development Sdn. Bhd.</strong> 202301022239 (1516162-T). Hak Cipta Terpelihara.</p>
+    </footer>
+
+    <script>
+        const projectPhotos = [
+            {
+                src: "projek/projek1.jpg",
+                step: "1 / 5 • PANDANGAN LUARAN",
+                title: "Pandangan Sisi & Anjung Banglo 2 Tingkat",
+                desc: "Struktur utama banglo dengan anjung hadapan bertingkat, kemasan tiang berbingkai putih, bumbung genting gelap, dan laluan longkang konkrit yang kemas di sekeliling rumah."
+            },
+            {
+                src: "projek/projek2.jpg",
+                step: "2 / 5 • KEMASAN DALAMAN",
+                title: "Tangga Jubin Penuh Ke Tingkat Atas",
+                desc: "Pemasangan jubin corak marmar cerah di keseluruhan anak tangga hingga ke ruang atas bagi memastikan ketahanan jangka panjang dan mudah dibersihkan."
+            },
+            {
+                src: "projek/projek3.jpg",
+                step: "3 / 5 • KEMASAN BILIK AIR",
+                title: "Bilik Air Moden Dengan Pancuran Hujan",
+                desc: "Dinding jubin penuh dari lantai ke siling digabungkan dengan set pancuran hujan kemasan hitam kusam, kabinet singki gantung, dan pengudaraan tingkap berjeriji."
+            },
+            {
+                src: "projek/projek4.jpg",
+                step: "4 / 5 • RUANG UTAMA",
+                title: "Ruang Tamu & Siling Kapur L-Box",
+                desc: "Ruang tamu luas dengan kemasan siling kapur L-Box, kipas siling, lantai jubin cerah berkilat, serta pemasangan jeriji keselamatan pada keseluruhan tingkap."
+            },
+            {
+                src: "projek/projek5.jpg",
+                step: "5 / 5 • BAHAGIAN BELAKANG",
+                title: "Pandangan Belakang & Pintu Keselamatan",
+                desc: "Kemasan cat luaran tahan cuaca di bahagian belakang kediaman lengkap dengan pemasangan pintu keselamatan, tapak tangki air konkrit, dan sistem saliran air hujan."
+            }
+        ];
+
+        let activePhotoIndex = 0;
+
+        function openProjectModal(index) {
+            activePhotoIndex = index;
+            updateModalContent();
+            document.getElementById('projectModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function changeProjectSlide(direction) {
+            activePhotoIndex = (activePhotoIndex + direction + projectPhotos.length) % projectPhotos.length;
+            updateModalContent();
+        }
+
+        function updateModalContent() {
+            const photo = projectPhotos[activePhotoIndex];
+            document.getElementById('modalStep').textContent = photo.step;
+            document.getElementById('modalTitle').textContent = photo.title;
+            document.getElementById('modalImg').src = photo.src;
+            document.getElementById('modalImg').alt = photo.title;
+            document.getElementById('modalDesc').textContent = photo.desc;
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function handleBackdropClick(event) {
+            if (event.target.id === 'projectModal') {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            const modal = document.getElementById('projectModal');
+            if (!modal.classList.contains('open')) return;
+            if (event.key === 'Escape') closeModal();
+            if (event.key === 'ArrowLeft') changeProjectSlide(-1);
+            if (event.key === 'ArrowRight') changeProjectSlide(1);
+        });
+
+        function toggleMobileMenu() {
+            document.querySelector('.nav-links').classList.toggle('show');
+        }
+    </script>
+
+</body>
+</html>
